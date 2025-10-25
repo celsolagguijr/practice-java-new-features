@@ -49,7 +49,14 @@ public class Main {
 
         Double qou = calculate(number, "/");
         System.out.println(qou);
-   
+        
+        // chaining of function
+        Function<Double,Double> addTen = (input) -> input + 10;
+        Function<Double,Double> multiplyByTen = (input) -> input * 10;
+        Function<Double,Double> calculateResult = addTen.andThen(multiplyByTen);
+        Double chainResult = calculateResult.apply(100.00);
+        System.out.println("Chain Result: " + chainResult.toString());
+        
     }
 
     // Declare a generic method
