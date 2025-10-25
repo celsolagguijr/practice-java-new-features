@@ -45,6 +45,11 @@ public class Main {
          ExecutorService executor = Executors.newSingleThreadExecutor();
          try {
              Future<T> future = executor.submit(callable);
+            
+            // future.cancel(false);
+            // future.isCancelled();
+            // future.isDone();
+
             return future.get();
          } catch (Exception e) {
             e.printStackTrace();
